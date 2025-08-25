@@ -8,7 +8,6 @@ import chhetrikhabar from '../public/logo/chettra_khabar.png';
 import janajati from '../public/logo/JKAN.png';
 import ecoparquet from '../public/logo/ecoparquet.png';
 import batas from '../public/logo/batas.png';
-
 import petrolube from '../public/logo/LogoMaxol.png';
 import rb_hair from '../public/logo/rb_hair.png';
 import kailash from '../public/logo/kailash.png';
@@ -17,92 +16,85 @@ import atlastpacker from '../public/logo/atlastpacker.png';
 import tech_hub from '../public/logo/tech_hub.png';
 
 const clients = [
-  senopasal,
-  chhetrikhabar,
-  janajati,
-  ecoparquet,
-  batas,
-  petrolube,
-  rb_hair,
-  kailash,
-  south_asia,
-  atlastpacker,
-  tech_hub,
+  { src: senopasal, name: 'Seonmul Pasal' },
+  { src: chhetrikhabar, name: 'Chhetra Khabar' },
+  { src: janajati, name: 'JKAN' },
+  { src: ecoparquet, name: 'Ecoparquet' },
+  { src: batas, name: 'Batas' },
+  { src: petrolube, name: 'Petrolube' },
+  { src: rb_hair, name: 'RB Hair Studio' },
+  { src: kailash, name: 'Kailash Trading' },
+  { src: south_asia, name: 'South Asia Network' },
+  { src: atlastpacker, name: 'Atlastpacker' },
+  { src: tech_hub, name: 'Tech Hub Nepal' },
 ];
 
 const Client = () => {
   const marqueeRef = useRef<HTMLDivElement>(null);
 
   const handleMouseEnter = () => {
-    if (marqueeRef.current) {
+    if (marqueeRef.current)
       marqueeRef.current.style.animationPlayState = 'paused';
-    }
   };
 
   const handleMouseLeave = () => {
-    if (marqueeRef.current) {
+    if (marqueeRef.current)
       marqueeRef.current.style.animationPlayState = 'running';
-    }
   };
 
   return (
-    <section className="flex flex-col items-center mx-20 px-4 py-16">
-      <div className="relative w-[70vw] text-center px-4 py-4">
-        <h2 className="text-3xl font-semibold text-gray-800">
+    <section className="py-12 bg-gray-50">
+      <div className="max-w-5xl mx-auto px-6 text-center">
+        {/* Section Header */}
+        <h2 className="text-2xl font-semibold text-gray-800 mb-3">
           Our Collaborative Partners
         </h2>
-        <div className="flex justify-center w-full">
-          <article className="w-[80vw] lg:w-[50vw] text-center text-base text-gray-900">
-            We believe that success is a shared journey. Collaborating closely
-            with you, we ensure that our solutions align perfectly with your
-            goals.
-          </article>
-        </div>
+        <p className="text-gray-600 text-sm max-w-lg mx-auto leading-relaxed">
+          We believe success is a shared journey. By partnering with diverse
+          organizations, we co-create innovative solutions that drive real
+          impact.
+        </p>
       </div>
 
-      {/* Marquee Wrapper */}
+      {/* Marquee Container */}
       <div
-        className="relative w-[70vw] h-20 overflow-hidden mt-10"
+        className="relative mt-10 overflow-hidden w-full"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <div
-          ref={marqueeRef}
-          className="marquee flex items-center whitespace-nowrap"
-        >
-          {/* Render the clients array multiple times to ensure smooth looping */}
-          {[...Array(10)].map((_, iteration) =>
-            clients.map((element, index) => (
-              <div
-                key={`${iteration}-${index}`}
-                className="h-16 w-32 flex-shrink-0 mx-4"
-              >
-                <Image
-                  src={element}
-                  alt="client__logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            )),
-          )}
+        <div ref={marqueeRef} className="flex animate-marquee">
+          {/* Double the logos for seamless scroll */}
+          {clients.concat(clients).map((client, index) => (
+            <div
+              key={index}
+              className="flex-shrink-0 w-32 h-16 mx-8 flex items-center justify-center"
+              aria-label={client.name}
+            >
+              <Image
+                src={client.src}
+                alt={client.name}
+                width={128}
+                height={64}
+                className="h-full w-auto object-contain opacity-70 hover:opacity-100 transition-opacity duration-300"
+              />
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Tailwind Animations */}
+      {/* Marquee Animation (Tailwind-compatible) */}
       <style jsx>{`
-        .marquee {
-          repeat: yes;
-          display: flex;
-          animation: marquee 20s linear infinite;
-        }
-
         @keyframes marquee {
-          from {
+          0% {
             transform: translateX(0);
           }
-          to {
-            transform: translateX(-100%);
+          100% {
+            transform: translateX(-50%);
           }
+        }
+        .animate-marquee {
+          display: flex;
+          animation: marquee 30s linear infinite;
         }
       `}</style>
     </section>

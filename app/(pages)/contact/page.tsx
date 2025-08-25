@@ -118,9 +118,7 @@ const Contacts = () => {
       </Head>
 
       <main role="main" aria-labelledby="contact-heading">
-        <section className="container w-full lg:w-[80vw] mx-auto mt-32 mb-20 px-4 lg:px-20 items-center">
-          <Contact />
-        </section>
+        <Contact />
       </main>
     </>
   );

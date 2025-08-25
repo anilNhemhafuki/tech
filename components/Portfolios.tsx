@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import Client from '@/components/Client';
 
 // Updated project structure with arrays for categories and subcategories
 const projects = [
@@ -203,7 +204,7 @@ const Portfolios = () => {
       return project.subcategories.includes(selectedSubcategory);
     }
 
-    return true; // Show all projects that match the category when no subcategory filter
+    return true;
   });
 
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -230,7 +231,7 @@ const Portfolios = () => {
 
   return (
     <section className="flex flex-col items-center mt-32 mb-20 px-4 sm:px-6 lg:px-8 min-h-fit">
-      <div className="w-full max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 py-6">
         <div className="text-center mb-8">
           <h6 className="font-bold relative inline-block mb-4">
             OUR HAPPY CLIENTS
@@ -250,7 +251,7 @@ const Portfolios = () => {
       </div>
 
       {/* Filter Buttons */}
-      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 pb-6 max-w-4xl mx-auto px-4">
+      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 pb-6">
         {categories.map((category, index) => (
           <button
             key={index}
@@ -290,23 +291,22 @@ const Portfolios = () => {
 
       {/* Projects Grid - 3 columns per row */}
       <div className="w-full max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-gray-100"
+              className="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-gray-300 transition-all duration-300 group"
             >
               {/* Image container with hover effect */}
               <div className="relative w-full h-48 sm:h-56 overflow-hidden group">
                 <Image
                   src={project.img}
                   alt={project.title}
-                  width={400}
-                  height={300}
-                  className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                   priority={project.id <= 2}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
 
               {/* Content */}
@@ -329,7 +329,7 @@ const Portfolios = () => {
                     )}
                 </div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-gray-800">
+                  <h3 className="text-sm font-semibold text-gray-800 group-hover:text-blue-700 transition-colors">
                     {project.title}
                   </h3>
                 </div>
@@ -338,71 +338,7 @@ const Portfolios = () => {
           ))}
         </div>
 
-        <div className="text-center mt-16 mb-8">
-          <h6 className="font-bold relative inline-block mb-4">
-            OUR VALUED PARTNERS
-            <span className="absolute bottom-0 left-0 w-1/2 h-0.5 bg-black"></span>
-          </h6>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 mb-4">
-            Our
-            <span className="text-[#144A9C]"> Trusted </span>
-            Companies
-          </h2>
-          <div className="max-w-2xl mx-auto">
-            <p className="text-gray-600 leading-relaxed">
-              We believe that success is a shared journey. Collaborating closely
-              with you, we ensure that our solutions align perfectly with your
-              goals.
-            </p>
-          </div>
-        </div>
-
-        {/* Marquee Wrapper */}
-        <div
-          className="relative w-full max-w-4xl mx-auto h-20 overflow-hidden"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div
-            ref={marqueeRef}
-            className="marquee flex items-center whitespace-nowrap"
-          >
-            {/* Render the clients array multiple times to ensure smooth looping */}
-            {[...Array(10)].map((_, iteration) =>
-              clients.map((clientSrc, index) => (
-                <div
-                  key={`${iteration}-${index}`}
-                  className="h-12 sm:h-16 w-24 sm:w-32 flex-shrink-0 mx-2 sm:mx-4"
-                >
-                  <Image
-                    src={clientSrc}
-                    alt="client logo"
-                    width={128}
-                    height={64}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              )),
-            )}
-          </div>
-        </div>
-
-        {/* Tailwind Animations */}
-        <style jsx>{`
-          .marquee {
-            display: flex;
-            animation: marquee 20s linear infinite;
-          }
-
-          @keyframes marquee {
-            from {
-              transform: translateX(0);
-            }
-            to {
-              transform: translateX(-100%);
-            }
-          }
-        `}</style>
+        <Client />
       </div>
     </section>
   );

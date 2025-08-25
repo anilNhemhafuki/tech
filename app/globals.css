@@ -9,74 +9,99 @@
   font-family: 'Poppins', sans-serif;
 }
 
-html::webkit-scrollbar {
-  display: none;
+/* Remove scrollbar */
+html {
+  scrollbar-width: none; /* Firefox */
 }
 
-html {
-  scrollbar-width: none;
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
 }
 
 body {
   overflow-x: hidden;
+  font-size: 14px; /* 👈 Reduced base font size (default is usually 16px) */
 }
 
-/* Universal margin for consistent spacing */
+/* Responsive base font size (optional: use media queries for better control) */
+@media (min-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px; /* Slight bump on large screens for readability */
+  }
+}
+
+/* Container with responsive padding */
 .container {
-  @apply mx-auto px-4 md:px-8 lg:px-16 xl:px-32; /* Apply dynamic padding */
-  max-width: 100%; /* Ensure it takes up full width */
+  @apply mx-auto px-4 md:px-6 lg:px-8 xl:px-12;
+  max-width: 100%;
 }
 
+/* Hide scrollbar on divs */
 div {
   scrollbar-width: none;
 }
 
-/* Change navigation button colors */
+/* Swiper customizations */
 .swiper-button-next,
 .swiper-button-prev {
-  color: #154b9a !important; /* Custom color */
+  color: #154b9a !important;
 }
 
-/* Customize pagination bullets */
 .swiper-pagination-bullet {
-  background: #154b9a !important; /* Change bullet color */
+  background: #154b9a !important;
 }
 
 .swiper-pagination-bullet-active {
-  background: #154b9a !important; /* Active bullet color */
+  background: #154b9a !important;
 }
 
-/* In your global CSS file (e.g., styles.css or global.css) */
+/* === TYPOGRAPHY: Smaller Headings & Text === */
 
+/* h2 - smaller across all devices */
 h2 {
-  font-size: 2rem; /* Adjust font size */
-  font-weight: 600; /* Adjust font weight */
-  line-height: 1.5; /* Adjust line height */
-  color: #333; /* Adjust text color */
-  margin-bottom: 1rem; /* Adjust margin below h2 */
+  font-size: 1.5rem; /* was 2rem → now smaller */
+  font-weight: 600;
+  line-height: 1.4;
+  color: #333;
+  margin-bottom: 0.75rem;
 }
 
 @media (min-width: 768px) {
   h2 {
-    font-size: 2.5rem; /* Adjust font size for larger screens */
+    font-size: 1.75rem; /* was 2.5rem → now 1.75rem */
   }
-}
-h6 {
-  font-size: 1rem; /* Adjust font size */
-  font-weight: 300; /* Adjust font weight */
-  line-height: 1.5; /* Adjust line height */
-  color: #3c3c46; /* Adjust text color */
-  margin-bottom: 1rem; /* Adjust margin below h2 */
 }
 
-@media (min-width: 768px) {
-  h6 {
-    font-size: 1rem; /* Adjust font size for larger screens */
-  }
+/* h6 - reduced size */
+h6 {
+  font-size: 0.875rem; /* 14px, was 1rem (16px) */
+  font-weight: 400;
+  line-height: 1.5;
+  color: #3c3c46;
+  margin-bottom: 0.75rem;
+}
+
+/* Optional: Reduce paragraph text if needed */
+p {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.6;
+  color: #555;
+}
+
+/* For links, spans, etc. */
+small,
+.small {
+  font-size: 0.75rem; /* 12px */
 }
 
 /* Counting Section */
 .counting-number {
   display: inline-block;
-  animation: countUp 2s ease-out forwards; /* Adjust duration as needed */
+  animation: countUp 2s ease-out forwards;
 }

@@ -4,7 +4,6 @@ import React, { useEffect, useState, ChangeEvent, FormEvent } from 'react';
 import Image from 'next/image';
 import PhoneInput from 'react-phone-input-2';
 import { motion, AnimatePresence } from 'framer-motion';
-import contactImage from '@/public/illustration/contact.jpg';
 import 'react-phone-input-2/lib/style.css';
 
 // Define the shape of your form data
@@ -120,13 +119,13 @@ const Contact = () => {
   }, [popup]);
 
   return (
-    <section className="bg-gradient-to-br from-blue-50 to-white min-h-screen flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <section className="bg-gradient-to-br from-blue-50 to-white min-h-screen flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8 mt-10">
       <div className="w-full max-w-7xl">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+          <h2 className="text-2xl font-semibold text-gray-800 mb-2">
             Get In Touch
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-600 text-sm mt-3 max-w-md mx-auto">
             Have questions or want to work with us? Fill out the form below and
             we&rsquo;ll get back to you as soon as possible.
           </p>
@@ -137,11 +136,7 @@ const Contact = () => {
             {/* Image Section */}
             <div className="w-full lg:w-2/5 bg-gradient-to-br from-blue-600 to-blue-800 text-white p-8 lg:p-12 flex flex-col justify-between">
               <div className="mb-8 lg:mb-0">
-                <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-                <p className="mb-8">
-                  Fill up the form and our team will get back to you within 24
-                  hours.
-                </p>
+                <h3 className="text-lg font-bold mb-6">Contact Information</h3>
 
                 <div className="space-y-4">
                   <div className="flex items-center space-x-4">
@@ -198,24 +193,39 @@ const Contact = () => {
                       </a>
                     </p>
                   </div>
-                </div>
-              </div>
 
-              <div className="hidden lg:block">
-                <div className="relative w-full h-60 mt-6">
-                  <Image
-                    src={contactImage}
-                    alt="Contact Illustration"
-                    fill
-                    className="object-contain rounded-lg opacity-80"
-                  />
+                  <div className="flex items-center space-x-4">
+                    <div className="bg-blue-500 rounded-full p-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5 text-white"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    </div>
+                    <p className="text-white">Naya Thimi, Bhaktapur, Nepal</p>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Form Section */}
             <div className="w-full lg:w-3/5 p-6 sm:p-8 lg:p-12">
-              <h3 className="text-xl font-bold text-gray-800 mb-6">
+              <h3 className="text-lg font-bold text-gray-800 mb-6">
                 Send us a message
               </h3>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -234,7 +244,7 @@ const Contact = () => {
                       placeholder="M.A.P. Tech"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 ${
+                      className={`w-full p-2 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 ${
                         errors.name
                           ? 'border-red-300 focus:border-red-500'
                           : 'border-gray-200 focus:border-blue-500'
@@ -258,7 +268,7 @@ const Contact = () => {
                       placeholder="maptech@gmail.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 ${
+                      className={`w-full p-2 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 ${
                         errors.email
                           ? 'border-red-300 focus:border-red-500'
                           : 'border-gray-200 focus:border-blue-500'
@@ -287,7 +297,7 @@ const Contact = () => {
                       containerClass="w-full"
                       inputStyle={{
                         width: '100%',
-                        height: '48px',
+                        height: '42px',
                         fontSize: '16px',
                         paddingLeft: '48px',
                         borderRadius: '0.5rem',
@@ -327,7 +337,7 @@ const Contact = () => {
                       placeholder="How can we help you?"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
+                      className="w-full p-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200"
                     />
                   </div>
                 </div>
@@ -363,7 +373,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`flex items-center justify-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-medium shadow-md transition duration-300 ease-in-out ${
+                    className={`flex items-center justify-center gap-2 bg-blue-600 text-white p-2 rounded-lg text-sm font-medium shadow-md transition duration-300 ease-in-out ${
                       loading
                         ? 'opacity-70 cursor-not-allowed'
                         : 'hover:bg-blue-700 hover:shadow-lg transform hover:-translate-y-1'
